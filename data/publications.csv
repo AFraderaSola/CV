@@ -1,0 +1,15 @@
+Structured publication records shared by both CV variants. Industry selection is curated for broad relevance.
+year,title,journal,doi,category,author_role,contribution,industry_selected,industry_order
+2026,Quantitative proteomics of infected macrophages reveals novel Leishmania virulence factors,PLOS Pathogens,10.1371/journal.ppat.1013934,Proteomics,Co-first author,"Data curation, software, quantitative proteomics analysis and original-draft writing",TRUE,1
+2026,A systems view on DNA damage response kinetics in Tetrahymena,Genome Research,10.1101/gr.281000.125,Multi-omics,Co-author,"Longitudinal proteomics and transcriptomics analysis across genotoxic treatments",TRUE,3
+2025,Zbtb48 is a regulator of Mtfp1 expression in zebrafish,Communications Biology,10.1038/s42003-025-07666-z,Multi-omics,Co-author,Bioinformatics analysis of proteomic and transcriptomic data,TRUE,4
+2023,RNA-dependent interactome allows network-based assignment of RNA-binding protein function,Nucleic Acids Research,10.1093/nar/gkad245,Proteomics,First author,"Quantitative proteomics, network analysis and interactive data resource",TRUE,2
+2023,DNA damage repair proteins across the Tree of Life,iScience,10.1016/j.isci.2023.106778,Multi-omics,Co-author,Comparative omics and bioinformatics analysis,FALSE,
+2023,Characterization of two novel proteins involved in mitochondrial DNA anchoring in Trypanosoma brucei,PLOS Pathogens,10.1371/journal.ppat.1011486,Proteomics,Co-author,Proteomics data analysis,FALSE,
+2023,ZNF524 directly interacts with telomeric DNA and supports telomere integrity,Nature Communications,10.1038/s41467-023-43397-7,Genomics,Co-author,Quantitative data analysis,FALSE,
+2022,A novel SNF2 ATPase complex in Trypanosoma brucei with a role in H2A.Z-mediated chromatin remodelling,PLOS Pathogens,10.1371/journal.ppat.1010514,Genomics,Co-author,ChIP-seq and genomic data analysis,FALSE,
+2021,Characterization of the novel mitochondrial genome segregation factor TAP110 in Trypanosoma brucei,Journal of Cell Science,10.1242/jcs.254300,Proteomics,Co-author,Proteomics data analysis,FALSE,
+2021,The double-stranded DNA-binding proteins TEBP-1 and TEBP-2 form a telomeric complex with POT-1,Nature Communications,10.1038/s41467-021-22861-2,Genomics,Co-author,Quantitative proteomics analysis,FALSE,
+2021,A comparison of shared patterns of differential gene expression and gene ontologies in response to water-stress in roots and leaves of four diverse genotypes of Lolium and Festuca spp. temperate pasture grasses,PLOS ONE,10.1371/journal.pone.0249636,Genomics,Co-author,RNA-seq differential-expression analysis,FALSE,
+2020,PAR-TERRA is the main contributor to telomeric repeat-containing RNA transcripts in normal and cancer mouse cells,RNA,10.1261/rna.076281.120,Genomics,Co-author,Quantitative data analysis,FALSE,
+2019,Differential gene expression and gene ontologies associated with increasing water-stress in leaf and root transcriptomes of perennial ryegrass (Lolium perenne),PLOS ONE,10.1371/journal.pone.0220518,Genomics,First author,RNA-seq differential-expression analysis,TRUE,5

@@ -1,0 +1,12 @@
+.DS_Store
+.RData
+.Rhistory
+.Ruserdata
+
+*_cache/
+*_files/
+
+renv/library/
+renv/local/
+renv/cellar/
+renv/staging/

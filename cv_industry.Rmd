@@ -1,0 +1,141 @@
+---
+pagetitle: "Albert Fradera Sola | Computational Proteomics Scientist"
+params:
+  pdf_mode:
+    value: true
+  cv_date:
+    value: !r Sys.Date()
+  cv_variant:
+    value: industry
+output:
+  pagedown::html_paged:
+    self_contained: true
+    number_sections: false
+    css:
+      - assets/vendor/fontawesome/css/all.min.css
+      - assets/vendor/fontawesome/css/v4-shims.min.css
+      - assets/css/industry.css
+---
+
+```{r, include=FALSE}
+knitr::opts_chunk$set(results = "asis", echo = FALSE)
+helper_files <- sort(list.files("R", pattern = "[.]R$", full.names = TRUE))
+invisible(lapply(helper_files, source))
+CV <- load_cv_data(
+  data_dir = "data",
+  variant = params$cv_variant
+)
+```
+
+::: {.industry-page .page-one}
+::: {.industry-main}
+
+# Albert Fradera Sola
+
+<p class="professional-title">Computational Proteomics Scientist</p>
+
+## Profile
+
+::: {.profile-summary}
+```{r}
+CV <- print_text_block(CV, "industry_summary")
+```
+:::
+
+## Professional Experience
+
+```{r}
+CV <- print_industry_experience(CV, c("dkfz_2025", "fli_2023", "imb_2018"))
+```
+
+:::
+
+::: {.industry-sidebar}
+
+![](./assets/images/portrait.jpg){.industry-photo}
+
+## Contact
+
+- <i class="fas fa-map-marker-alt"></i> Heidelberg, Germany
+- <i class="fas fa-envelope"></i> [afraderasola@gmail.com](mailto:afraderasola@gmail.com)
+- <i class="fas fa-phone"></i> +49 179 3469988
+- <i class="fas fa-home"></i> [afraderasola.github.io](https://afraderasola.github.io/)
+- <i class="fab fa-linkedin"></i> [LinkedIn](https://www.linkedin.com/in/albert-fradera-sola-500913339/)
+
+## Career Network
+
+```{r}
+build_cv_network(CV$network_entries)
+```
+
+<p class="network-caption">Complete dated academic record. Solid lines trace successive career stages; dashed lines show entries connected by shared years.</p>
+
+## Core Expertise
+
+<ul class="competency-list">
+<li>Proteomics</li>
+<li>Phosphoproteomics</li>
+<li>Transcriptomics</li>
+<li>Multi-omics integration</li>
+<li>Longitudinal omics analysis</li>
+<li>Kinase and pathway analysis</li>
+<li>Clinical cohort analysis</li>
+<li>Patient stratification</li>
+<li>Scientific data visualization</li>
+<li>Reproducible R workflows</li>
+</ul>
+
+:::
+:::
+
+::: {.industry-page .page-two}
+::: {.industry-main}
+
+## Technical Expertise
+
+```{r}
+CV <- print_industry_skills(CV)
+```
+
+## Selected Publications
+
+```{r}
+CV <- print_industry_publications(CV)
+```
+
+:::
+
+::: {.industry-sidebar}
+
+## Education
+
+```{r}
+CV <- print_industry_education(CV)
+```
+
+## Languages
+
+<div class="language-list">
+  <div class="language-item"><span class="language-name">Catalan and Spanish</span><span class="language-level">Native</span></div>
+  <div class="language-item"><span class="language-name">English</span><span class="language-level">Professional proficiency</span></div>
+  <div class="language-item"><span class="language-name">German</span><span class="language-level">Elementary proficiency</span></div>
+</div>
+
+## Collaboration
+
+<div class="collaboration-list">
+  <div class="collaboration-item"><span>Clinical interpretation</span><p>Translate lung adenocarcinoma proteomic and clinical findings with thoracic-oncology collaborators at Thoraxklinik Heidelberg.</p></div>
+  <div class="collaboration-item"><span>Cross-functional analysis</span><p>Connect clinical questions, experimental context and computational methods across interdisciplinary teams.</p></div>
+  <div class="collaboration-item"><span>Scientific communication</span><p>Present analytical findings through reports, visualizations and interactive tools tailored to clinical and experimental audiences.</p></div>
+</div>
+
+## Scientific Profiles
+
+- <i class="fab fa-orcid"></i> [ORCID](https://orcid.org/0000-0002-4780-9312)
+- <i class="fab fa-github"></i> [GitHub](https://github.com/AFraderaSola)
+- <img class="profile-icon" src="./assets/icons/google-scholar.svg" alt=""> [Google Scholar](https://scholar.google.com/citations?user=S0Hv4nUAAAAJ)
+
+<p class="sidebar-note">Last updated `r as.Date(params$cv_date)`</p>
+
+:::
+:::

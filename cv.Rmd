@@ -5,42 +5,33 @@ date: "`r Sys.Date()`"
 params:
   pdf_mode:
     value: true
+  cv_date:
+    value: !r Sys.Date()
+  cv_variant:
+    value: academic
 output:
   pagedown::html_resume:
     self_contained: true
     css:
-      - my_dd_cv.css
+      - assets/vendor/fontawesome/css/all.min.css
+      - assets/vendor/fontawesome/css/v4-shims.min.css
+      - assets/css/cv.css
       - resume
 ---
 
-<!-- inicio academic icons -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-<!-- final academic icons -->
-
- 
-<!-- inicio font awesome -->
-<script src="https://kit.fontawesome.com/1f72d6921a.js" crossorigin="anonymous"></script>
-
- 
-<!-- final font awesome -->
-
 ```{r, include=FALSE}
 knitr::opts_chunk$set(
-  results='asis', 
+  results='asis',
   echo = FALSE
 )
 
-library(magrittr) # For the pipe
-source("CV_printing_functions.R")
+helper_files <- sort(list.files("R", pattern = "[.]R$", full.names = TRUE))
+invisible(lapply(helper_files, source))
 
-# Read in all data and initialize a CV printer object
-CV <- create_CV_object(
-  data_location = "C:/Users/afradera/Desktop/LocalGit/CV/data/",  
-  pdf_mode = params$pdf_mode
-)
-NET <- create_network_object(
-  data_location = "C:/Users/afradera/Desktop/LocalGit/CV/data/",  
-  pdf_mode = params$pdf_mode
+# Read and normalize all CV source data.
+CV <- load_cv_data(
+  data_dir = "data",
+  variant = params$cv_variant
 )
 ```
 
@@ -50,6 +41,9 @@ NET <- create_network_object(
 if(params$pdf_mode) {
     cat("
 <style>
+@page {
+  size: A4;
+}
 :root{
   --decorator-outer-offset-left: -6.5px;
 }
@@ -60,47 +54,30 @@ if(params$pdf_mode) {
 
 # Aside
 
-![Albert Fradera Sola](https://avatars.githubusercontent.com/afraderasola){.avatar}
+![Albert Fradera Sola](./assets/images/portrait.jpg){.avatar}
 
 ## Contact {#contact}
 
+-  <i class="fas fa-home"></i> [https://afraderasola.github.io/](https://afraderasola.github.io/)
+
+-  <i class="fas fa-envelope"></i> afraderasola@gmail.com
+
+-  <i class="fas fa-phone"></i> +49 179 3469988
+
 ```{r}
-# CV %>% print_contact_info()
+cat("__My CV as a Network__")
 ```
 
--  <i class="fa fa-home"></i> [AFraderaSola](https://afraderasola.github.io/)
-
--  <i class="fa fa-envelope"></i> afraderasola@gmail.com
-
--  <i class="fa fa-phone"></i> +49 179 3469988
-
--  <a href='https://github.com/AFraderaSola' target='_blank'><i class="fa fa-github"></i></a> <a href='https://orcid.org/0000-0002-4780-9312' target='_blank'><i class="fab fa-orcid"></i></a> <a href='https://scholar.google.com/citations?view_op=list_works&hl=en&user=S0Hv4nUAAAAJ&gmla=AJsN-F7dv2Hh8UVQkxzPARPrR0TmHbHUFnlDDTqu3XSoAs8pjvmln4KlGq0KmOqv-nh01QC5a-8fNgQI76bZqElaMr7oE4mDr_Mp4NUpaGQI_jakncCYIJPGM_KYNo1mOhdEP0FuJc3Y' target='_blank'><i class="ai ai-google-scholar"></i></a> <a href='https://twitter.com/AFraderaSola' target='_blank'><i class="fa fa-twitter"></i></a>  <a href='https://stackoverflow.com/users/9634765/a-fraderasola' target='_blank'><i class="fa fa-stack-overflow"></i></a> 
-
-<!-- <a href='https://www.imb.de/research/butter/research' target='_blank'><i class="fa fa-link"></i></a> workwebsitelink -->
-
 ```{r}
-if(params$pdf_mode){
-  # cat("View this CV [online](https://github.com/AFraderaSola/CV/blob/master/cv.html)")
-  cat("\n")
-} else {
-  cat("<i class='fas fa-download'></i> Download this CV in [PDF](https://github.com/AFraderaSola/CV/blob/master/cv.pdf)")
-}
-cat("\n", fill = T)
-cat("__Language Skills__", fill = T)
-cat("\n", fill = T)
+# Build the self-contained career network and its category legend.
+build_cv_network(CV$network_entries)
+cat("\n", fill = TRUE)
+cat("_Solid lines trace successive education and career stages; dashed lines connect entries active in the same year._")
+cat("\n", fill = TRUE)
+cat("__Language Fluency__", fill = TRUE)
+cat("\n", fill = TRUE)
 print_language_skills(CV)
-cat("\n", fill = T)
-cat("__My CV as a network__")
-```
-
-![image info](./images/NetworkBackground.png)
-
-```{r}
-# Build interactive network of positions colored by section
-# and connected if they occurred in the same year
-build_network_logo2(NET$entries_data)
-cat("\n", fill = T)
-cat("Bullet points (for <i class='fa fa-graduation-cap' style='color:#A6CEE3'></i>, <i class='fa fa-flask' style='color:#1F78B4'></i>, <i class='fa fa-book' style='color:#B2DF8A'></i>, and <i class='fas fa-chalkboard-teacher' style='color:#33A02C'></i>) are interconnected by year. Interactive version [here](https://afraderasola.github.io/project/cvnetwork/)")
+print_skill_legend("Beginner", "Native")
 ```
 
 
@@ -112,15 +89,14 @@ cat("Bullet points (for <i class='fa fa-graduation-cap' style='color:#A6CEE3'></
 ### Bioinformatician \| Data Scientist \| Proteomics & Genomics Scientist
 
 ```{r}
-# Note the special double pipe so we modify the CV object in place
-CV %<>% print_text_block("intro") 
+CV <- print_text_block(CV, "intro")
 ```
 
 
 ## Education {data-icon=graduation-cap data-concise=true}
 
 ```{r}
-CV %<>% print_section('education')
+CV <- print_section(CV, "education")
 ```
 
 
@@ -128,45 +104,50 @@ CV %<>% print_section('education')
 
 
 ```{r}
-CV %<>% print_section('research_positions')
+CV <- print_academic_experience(CV)
 ```
 
 \pagebreak
 
 ::: aside
 
-```{r, message=F, warning=F}
-cat("__Coding Skills__", fill = T)
-cat("\n", fill = T)
-CV %>% print_skill_bars()
-cat("\n", fill = T)
-cat("Some R packages I have experience with:", fill = T)
-cat("\n", fill = T)
+```{r, message=FALSE, warning=FALSE}
+cat("__Key Skills__", fill = TRUE)
+cat("\n", fill = TRUE)
+cat("<i class='fas fa-line-chart'></i> MS-based Proteomics<br>", fill = TRUE)
+cat("<i class='fas fa-dna'></i> NGS-based Genomics<br>", fill = TRUE)
+cat("<i class='fas fa-project-diagram'></i> Network Biology<br>", fill = TRUE)
+cat("<i class='fas fa-table'></i> Statistical Data Analysis<br>", fill = TRUE)
+cat("<i class='fas fa-bar-chart'></i> Data Visualization", fill = TRUE)
+cat("\n", fill = TRUE)
+cat("__Coding Skills__", fill = TRUE)
+cat("\n", fill = TRUE)
+print_coding_skills(CV)
+print_skill_legend("Beginner", "Expert")
+cat("\n", fill = TRUE)
+cat("Proficient in R, including packages:", fill = TRUE)
+cat("\n", fill = TRUE)
 ```
 
-![hex](./images/hex_tidyverse.png)
-![hex](./images/hex_tidyr.png)
-![hex](./images/hex_dplyr.png)
-![hex](./images/hex_ggplot2.png)
-![hex](./images/hex_shiny.png)
-![hex](./images/hex_markdown.png)
-![hex](./images/hex_deseq2.png)
-![hex](./images/hex_limma.png)
-![hex](./images/hex_edgeR.png)
-![hex](./images/hex_IRanges.png)
-![hex](./images/hex_GenomicRanges.png)
-![hex](./images/hex_clusterProfiler.png)
-![hex](./images/hex_AnnotationDBi.png)
-![hex](./images/hex_biomaRt.png)
-![hex](./images/hex_ChIPseeker.png)
+![hex](./assets/images/hex/tidyverse.png)
+![hex](./assets/images/hex/tidyr.png)
+![hex](./assets/images/hex/dplyr.png)
+![hex](./assets/images/hex/ggplot2.png)
+<img src="./assets/images/hex/interactive-apps.png" alt="hex">
+![hex](./assets/images/hex/clusterprofiler.png)
+![hex](./assets/images/hex/DESeq2.png)
+![hex](./assets/images/hex/ChIPseeker.png)
+![hex](./assets/images/hex/GenomicRanges.png)
 
-```{r, message=F, warning=F}
-cat("__Proteomics Software Skills__", fill = T)
-cat("\n", fill = T)
-CV %>% print_proteomics_skills()
-cat("__Genomics Software Skills__", fill = T)
-cat("\n", fill = T)
-CV %>% print_genomics_skills()
+```{r, message=FALSE, warning=FALSE}
+cat("__Proteomics Software Skills__", fill = TRUE)
+cat("\n", fill = TRUE)
+print_proteomics_skills(CV)
+print_skill_legend("Beginner", "Expert")
+cat("__Genomics Software Skills__", fill = TRUE)
+cat("\n", fill = TRUE)
+print_genomics_skills(CV)
+print_skill_legend("Beginner", "Expert")
 ```
 
 :::
@@ -174,48 +155,56 @@ CV %>% print_genomics_skills()
 ## Dry Lab Projects and Related Skills {data-icon=laptop}
 
 ```{r}
-CV %<>% print_section('dry_skills')
+CV <- print_section(CV, "dry_skills")
 ```
 
 
 ## Wet Lab Projects and Related Skills {data-icon=vial}
 
 ```{r}
-CV %<>% print_section('wet_skills')
+CV <- print_section(CV, "wet_skills")
 ```
 
 \pagebreak
 
 ::: aside
 
-```{r, message=F, warning=F}
-cat("__Abstract word cloud__", fill = T)
-cat("\n", fill = T)
+```{r, message=FALSE, warning=FALSE}
+cat("__Abstract Word Cloud__", fill = TRUE)
+cat("\n", fill = TRUE)
+CV <- print_text_block(CV, "wordcloud_aside")
+cat("\n", fill = TRUE)
 print_wordcloud(CV)
-cat("\n", fill = T)
-cat("Abstracts from the publications are summarized into a word cloud.", fill = T)
+cat("\n", fill = TRUE)
+cat("__Publication & Code Access__", fill = TRUE)
+cat("\n", fill = TRUE)
+cat("Access publications, source code, and author profiles at the following links.", fill = TRUE)
 ```
+
+- <i class='fab fa-github'></i> [AFraderaSola](https://github.com/AFraderaSola)
+- <i class='fab fa-orcid'></i> [0000-0002-4780-9312](https://orcid.org/0000-0002-4780-9312)
+- <img class='profile-icon' src='./assets/icons/google-scholar.svg' alt='' aria-hidden='true'> [Google Scholar](https://scholar.google.com/citations?user=S0Hv4nUAAAAJ)
 
 :::
 
 ## Publications {data-icon=book}
 
 ```{r}
-CV %<>% print_section('academic_articles')
+CV <- print_academic_publications(CV)
 ```
 
 ## Conferences and Courses {data-icon=chalkboard-teacher}
 
 ```{r}
-CV %<>% print_section('conferences')
+CV <- print_section(CV, "conferences")
 ```
 
 ::: aside
 
-Document created with the R packages [pagedown](https://github.com/rstudio/pagedown) and [datadrivencv](https://github.com/nstrayer/datadrivencv). 
+Document created in R with [pagedown](https://github.com/rstudio/pagedown).
 
 The source code is available on [github](https://github.com/AFraderaSola/CV).
 
-Last updated on `r Sys.Date()`.
+Last updated on `r as.Date(params$cv_date)`.
 
 :::
