@@ -307,6 +307,19 @@ h3 {
   margin-top: 0.4mm;
 }
 
+.publication-summary {
+  color: var(--muted);
+  font-size: var(--type-secondary);
+  font-weight: 600;
+  margin-bottom: 2.5mm;
+}
+
+.publication-note {
+  color: var(--muted);
+  font-size: var(--type-secondary);
+  margin-top: -1mm;
+}
+
 .education-list { display: grid; gap: 2.8mm; }
 .education-item { display: block; }
 .education-item h3 { color: var(--navy); font-size: var(--type-body); }
@@ -338,22 +351,6 @@ h3 {
   color: var(--muted);
   display: block;
   font-size: var(--type-secondary);
-}
-
-.collaboration-list { display: grid; gap: 3mm; }
-.collaboration-item span {
-  color: var(--navy);
-  display: block;
-  font-size: var(--type-body);
-  font-weight: 700;
-  line-height: 1.2;
-}
-.collaboration-item p {
-  color: #334155;
-  font-size: var(--type-secondary);
-  line-height: 1.28;
-  margin-top: 0.5mm;
-  text-align: justify;
 }
 
 .sidebar-note {

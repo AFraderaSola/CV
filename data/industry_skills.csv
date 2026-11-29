@@ -1,8 +1,9 @@
 Evidence-based technical skills for the industry CV; no self-ratings are used.
 category,capability,tools,display_order
 Proteomics and phosphoproteomics,"DIA and LFQ data processing, quality control, phosphosite localization and kinase-activity inference; additional experience with isobaric and metabolic labelling","Spectronaut · DIA-NN · MaxQuant · TMT · SILAC",1
-Genomics and transcriptomics,"RNA-seq and ChIP-seq processing, quality control, differential-expression and alternative-splicing analysis","STAR · Bowtie · FastQC · MultiQC · deepTools · HTSeq · MACS2 · rMATS",2
-Statistical analysis,"Normalization, batch correction, missing-value imputation, differential abundance, survival analysis and patient-stratification modelling","VSN · ComBat · msBayesImpute · limma · Kaplan-Meier · maximally selected rank statistics",4
+Genomics and transcriptomics,"RNA-seq and ChIP-seq processing, quality control, differential-expression and alternative-splicing analysis","FastQC · STAR · rMATS · deepTools · MACS2",2
+Statistical analysis,"Normalization, batch correction, missing-value imputation, differential abundance, survival analysis and patient-stratification modelling","VSN · ComBat · msBayesImpute · limma",4
 Systems and multi-omics biology,"Multi-omics integration, pathway and enrichment analysis, and network biology","MOFA · clusterProfiler",3
-Reproducible research,"Version-controlled, environment-managed and containerized R/Bioconductor workflows with automated reporting and interactive applications","R · Bioconductor · Git · renv · Docker · nf-core pipelines · Quarto · R Markdown · Shiny",5
-Additional computing,"Scripting and HPC-based analysis in shared computing environments","Bash · Python · SLURM · LSF",6
+Interactive analysis and visualization,"Interactive dashboards and scientific resources for exploring complex omics data and communicating results to research and clinical audiences","Shiny · ggplot2 · Quarto · R Markdown",5
+Reproducible research,"Version-controlled, environment-managed and containerized R/Bioconductor workflows with automated reporting","R · Bioconductor · Git · renv · Docker · nf-core",6
+Additional computing,"Scripting and HPC-based analysis in shared computing environments","Bash · Python · SLURM · LSF",7

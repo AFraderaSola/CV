@@ -181,21 +181,50 @@ print_academic_publications <- function(cv) {
 }
 
 print_industry_publications <- function(cv) {
-  # Show the curated subset and its short, recruiter-oriented contribution text.
+  # Summarize the complete record, then show the curated lead-author subset in
+  # conventional citation format. Citation authors are stored as plain text;
+  # only the CV owner's name and equal-contribution markers are styled here.
+  all_publications <- cv$publications
   publications <- cv$publications |>
     dplyr::filter(industry_selected) |>
     dplyr::arrange(dplyr::desc(year), industry_order, title)
 
+  first_author_count <- sum(all_publications$author_role == "First author")
+  co_first_author_count <- sum(all_publications$author_role == "Co-first author")
+  pluralize_articles <- function(count) {
+    if (identical(count, 1L)) "article" else "articles"
+  }
+
+  cat(glue::glue(
+    "<p class='publication-summary'>{nrow(all_publications)} peer-reviewed publications · ",
+    "{first_author_count} first-author {pluralize_articles(first_author_count)} · ",
+    "{co_first_author_count} co-first-author {pluralize_articles(co_first_author_count)}</p>"
+  ))
+
   for (row in seq_len(nrow(publications))) {
     doi_url <- paste0("https://doi.org/", publications$doi[row])
+    authors_html <- publications$citation_authors[row] |>
+      htmltools::htmlEscape() |>
+      stringr::str_replace_all(stringr::fixed("*"), "<sup>&ast;</sup>") |>
+      stringr::str_replace(
+        stringr::fixed("Albert Fradera-Sola"),
+        "<strong>Albert Fradera-Sola</strong>"
+      ) |>
+      stringr::str_replace(stringr::fixed("et al."), "<em>et al.</em>")
+
     cat(glue::glue(
       "<article class='publication-item'>",
-      "<p><strong>{htmltools::htmlEscape(publications$author_role[row])}.</strong> ",
+      "<p>{authors_html} ",
       "<a href='{doi_url}'>{htmltools::htmlEscape(publications$title[row])}</a>. ",
-      "<em>{htmltools::htmlEscape(publications$journal[row])}</em> ({publications$year[row]}).</p>",
+      "<em>{htmltools::htmlEscape(publications$journal[row])}</em> ",
+      "({publications$year[row]}).</p>",
       "<p class='contribution'>{htmltools::htmlEscape(publications$contribution[row])}</p>",
       "</article>"
     ))
+  }
+
+  if (any(publications$equal_contribution, na.rm = TRUE)) {
+    cat("<p class='publication-note'><sup>&ast;</sup> Equal contribution.</p>")
   }
 
   invisible(cv)

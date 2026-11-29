@@ -77,11 +77,11 @@ build_cv_network(CV$network_entries)
 <li>Phosphoproteomics</li>
 <li>Transcriptomics</li>
 <li>Multi-omics integration</li>
+<li>Network biology</li>
 <li>Longitudinal omics analysis</li>
 <li>Kinase and pathway analysis</li>
-<li>Clinical cohort analysis</li>
-<li>Patient stratification</li>
-<li>Scientific data visualization</li>
+<li>Clinical cohort stratification</li>
+<li>Interactive dashboards</li>
 <li>Reproducible R workflows</li>
 </ul>
 
@@ -119,14 +119,6 @@ CV <- print_industry_education(CV)
   <div class="language-item"><span class="language-name">Catalan and Spanish</span><span class="language-level">Native</span></div>
   <div class="language-item"><span class="language-name">English</span><span class="language-level">Professional proficiency</span></div>
   <div class="language-item"><span class="language-name">German</span><span class="language-level">Elementary proficiency</span></div>
-</div>
-
-## Collaboration
-
-<div class="collaboration-list">
-  <div class="collaboration-item"><span>Clinical interpretation</span><p>Translate lung adenocarcinoma proteomic and clinical findings with thoracic-oncology collaborators at Thoraxklinik Heidelberg.</p></div>
-  <div class="collaboration-item"><span>Cross-functional analysis</span><p>Connect clinical questions, experimental context and computational methods across interdisciplinary teams.</p></div>
-  <div class="collaboration-item"><span>Scientific communication</span><p>Present analytical findings through reports, visualizations and interactive tools tailored to clinical and experimental audiences.</p></div>
 </div>
 
 ## Scientific Profiles

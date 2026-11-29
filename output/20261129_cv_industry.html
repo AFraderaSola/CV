@@ -32260,6 +32260,17 @@ color: var(--muted);
 font-size: var(--type-secondary);
 margin-top: 0.4mm;
 }
+.publication-summary {
+color: var(--muted);
+font-size: var(--type-secondary);
+font-weight: 600;
+margin-bottom: 2.5mm;
+}
+.publication-note {
+color: var(--muted);
+font-size: var(--type-secondary);
+margin-top: -1mm;
+}
 .education-list { display: grid; gap: 2.8mm; }
 .education-item { display: block; }
 .education-item h3 { color: var(--navy); font-size: var(--type-body); }
@@ -32289,21 +32300,6 @@ font-weight: 700;
 color: var(--muted);
 display: block;
 font-size: var(--type-secondary);
-}
-.collaboration-list { display: grid; gap: 3mm; }
-.collaboration-item span {
-color: var(--navy);
-display: block;
-font-size: var(--type-body);
-font-weight: 700;
-line-height: 1.2;
-}
-.collaboration-item p {
-color: #334155;
-font-size: var(--type-secondary);
-line-height: 1.28;
-margin-top: 0.5mm;
-text-align: justify;
 }
 .sidebar-note {
 bottom: 6mm;
@@ -32345,7 +32341,7 @@ Computational Proteomics Scientist
 <div id="profile" class="section level2">
 <h2>Profile</h2>
 <div class="profile-summary">
-<p>Postdoctoral bioinformatician specializing in computational proteomics and phosphoproteomics, with broader experience in transcriptomics, regulatory genomics and multi-omics integration. Currently leads the analysis of patient-derived lung-cancer tissue and plasma data, developing reproducible workflows that connect molecular measurements with biological and clinically relevant interpretation. Brings an interdisciplinary perspective spanning data analysis, reproducible research and scientific communication.</p>
+<p>I am a postdoctoral bioinformatician specializing in computational proteomics and phosphoproteomics, with additional experience in transcriptomics and multi-omics integration. In my current role, I lead reproducible analyses of proteomic and clinical data from patient-derived lung-cancer tissue and plasma samples. I am keen to take on new and varied projects and to keep developing and sharing my data visualization skills to improve scientific communication. I value open-minded collaboration and enjoy fostering strong relationships with my colleagues.</p>
 </div>
 </div>
 <div id="professional-experience" class="section level2">
@@ -32369,7 +32365,7 @@ Systems Biology of Signal Transduction
 </div>
 <ul>
 <li>
-Lead the computational analysis of a 70-patient lung adenocarcinoma cohort comprising tumor, patient-matched adjacent tumor-free tissue and plasma specimens.
+Lead the analysis of proteomic and clinical data from patient-matched lung adenocarcinoma tumor, adjacent tumor-free tissue and plasma samples.
 </li>
 <li>
 Integrate proteomic, phosphoproteomic and clinical data to identify molecular patient subgroups associated with distinct tumor growth patterns.
@@ -32378,7 +32374,7 @@ Integrate proteomic, phosphoproteomic and clinical data to identify molecular pa
 Develop reusable version-controlled workflows for quality control, normalization, missing-value handling, differential abundance, kinase-activity inference, pathway analysis and multi-omics integration.
 </li>
 <li>
-Collaborate with clinicians at Thoraxklinik Heidelberg, present analytical findings to clinical and experimental teams, and supervise two students.
+Collaborate with clinicians and researchers at DKFZ and Thoraxklinik Heidelberg, communicating findings to multidisciplinary audiences with diverse technical and clinical expertise.
 </li>
 </ul>
 </article>
@@ -32404,13 +32400,13 @@ Laboratory of Proteomics and Systems Biology
 Performed computational analysis of longitudinal quantitative proteomics studies spanning host-pathogen interactions and DNA-damage responses.
 </li>
 <li>
-Co-first-authored a seven-time-point LFQ proteomics study of macrophages infected with three Leishmania species; developed analysis software and curated the resulting data resource.
+Led the computational analysis, software development and data curation for a seven-time-point LFQ proteomics study of macrophages infected with three Leishmania species.
 </li>
 <li>
-Applied quality control, orthology mapping, differential abundance, PCA and self-organizing maps to resolve shared and species-specific proteome dynamics.
+Applied quality control, orthology mapping, differential abundance, PCA and self-organizing map analysis to resolve shared and species-specific proteome dynamics.
 </li>
 <li>
-Contributed to the integration of more than 250 paired proteome and transcriptome measurements across six genotoxic treatments and seven time points.
+Developed a Shiny dashboard to explore &gt;250 paired proteome and transcriptome measurements across six treatments and seven time points.
 </li>
 </ul>
 </article>
@@ -32433,13 +32429,13 @@ Quantitative Proteomics
 </div>
 <ul>
 <li>
-Developed quantitative proteomics and network-biology approaches to characterize RNA-binding protein interactions and infer protein function.
+Developed network-biology approaches to characterize RNA-binding protein interaction networks and infer protein function from quantitative proteomics.
 </li>
 <li>
 Built reproducible R workflows and an interactive Shiny resource for exploration of proteomic interaction networks.
 </li>
 <li>
-Contributed computational analyses to collaborative proteomics and genomics studies of DNA repair, telomere biology and parasite chromatin.
+Contributed computational analyses to collaborative proteomics and genomics studies of DNA repair, telomeres and parasite biology.
 </li>
 <li>
 Performed RNA-binding protein immunoprecipitation and mass-spectrometry sample preparation, providing hands-on understanding of experimental proteomics workflows.
@@ -32471,7 +32467,16 @@ Performed RNA-binding protein immunoprecipitation and mass-spectrometry sample p
 </script>
 <svg id="cv_network_viz" aria-label="CV timeline network">
 </svg>
-<script>const data_json = document.querySelector("#data_for_network").textContent;
+<script>/*
+ * Self-contained career-network renderer used by both CV variants.
+ *
+ * R/network.R writes the node, edge, and color data into the page and inlines
+ * this file after the vendored D3 library. Paged.js calls plot_network() after
+ * pagination so the force layout uses the final sidebar dimensions. Sequence
+ * edges are solid; shared-year overlap edges are dashed.
+ */
+
+const data_json = document.querySelector("#data_for_network").textContent;
 const {edges, nodes, colors} = JSON.parse(data_json);
 
 class MyHandler extends Paged.Handler {
@@ -32625,19 +32630,19 @@ Transcriptomics
 Multi-omics integration
 </li>
 <li>
+Network biology
+</li>
+<li>
 Longitudinal omics analysis
 </li>
 <li>
 Kinase and pathway analysis
 </li>
 <li>
-Clinical cohort analysis
+Clinical cohort stratification
 </li>
 <li>
-Patient stratification
-</li>
-<li>
-Scientific data visualization
+Interactive dashboards
 </li>
 <li>
 Reproducible R workflows
@@ -32673,7 +32678,7 @@ Genomics and transcriptomics
 RNA-seq and ChIP-seq processing, quality control, differential-expression and alternative-splicing analysis
 </p>
 <p class="skill-tools">
-<strong>Tools:</strong> STAR · Bowtie · FastQC · MultiQC · deepTools · HTSeq · MACS2 · rMATS
+<strong>Tools:</strong> FastQC · STAR · rMATS · deepTools · MACS2
 </p>
 </div>
 </div>
@@ -32699,7 +32704,20 @@ Statistical analysis
 Normalization, batch correction, missing-value imputation, differential abundance, survival analysis and patient-stratification modelling
 </p>
 <p class="skill-tools">
-<strong>Tools:</strong> VSN · ComBat · msBayesImpute · limma · Kaplan-Meier · maximally selected rank statistics
+<strong>Tools:</strong> VSN · ComBat · msBayesImpute · limma
+</p>
+</div>
+</div>
+<div class="skill-group">
+<h3>
+Interactive analysis and visualization
+</h3>
+<div class="skill-detail">
+<p class="skill-capability">
+Interactive dashboards and scientific resources for exploring complex omics data and communicating results to research and clinical audiences
+</p>
+<p class="skill-tools">
+<strong>Tools:</strong> Shiny · ggplot2 · Quarto · R Markdown
 </p>
 </div>
 </div>
@@ -32709,10 +32727,10 @@ Reproducible research
 </h3>
 <div class="skill-detail">
 <p class="skill-capability">
-Version-controlled, environment-managed and containerized R/Bioconductor workflows with automated reporting and interactive applications
+Version-controlled, environment-managed and containerized R/Bioconductor workflows with automated reporting
 </p>
 <p class="skill-tools">
-<strong>Tools:</strong> R · Bioconductor · Git · renv · Docker · nf-core pipelines · Quarto · R Markdown · Shiny
+<strong>Tools:</strong> R · Bioconductor · Git · renv · Docker · nf-core
 </p>
 </div>
 </div>
@@ -32733,46 +32751,36 @@ Scripting and HPC-based analysis in shared computing environments
 </div>
 <div id="selected-publications" class="section level2">
 <h2>Selected Publications</h2>
+<p class="publication-summary">
+13 peer-reviewed publications · 2 first-author articles · 1 co-first-author article
+</p>
 <article class="publication-item">
 <p>
-<strong>Co-first author.</strong> <a href="https://doi.org/10.1371/journal.ppat.1013934">Quantitative proteomics of infected macrophages reveals novel Leishmania virulence factors</a>. <em>PLOS Pathogens</em> (2026).
+Nicolas Hagedorn<sup>*</sup>, <strong>Albert Fradera-Sola</strong><sup>*</sup>, Melina Mitnacht, <em>et al.</em> <a href="https://doi.org/10.1371/journal.ppat.1013934">Quantitative proteomics of infected macrophages reveals novel Leishmania virulence factors</a>. <em>PLOS Pathogens</em> (2026).
 </p>
 <p class="contribution">
-Data curation, software, quantitative proteomics analysis and original-draft writing
+Longitudinal quantitative proteomics, data curation and comparative proteome analysis
 </p>
 </article>
 <article class="publication-item">
 <p>
-<strong>Co-author.</strong> <a href="https://doi.org/10.1101/gr.281000.125">A systems view on DNA damage response kinetics in Tetrahymena</a>. <em>Genome Research</em> (2026).
+<strong>Albert Fradera-Sola</strong>, Emily Nischwitz, Marie Elisabeth Bayer, <em>et al.</em> <a href="https://doi.org/10.1093/nar/gkad245">RNA-dependent interactome allows network-based assignment of RNA-binding protein function</a>. <em>Nucleic Acids Research</em> (2023).
 </p>
 <p class="contribution">
-Longitudinal proteomics and transcriptomics analysis across genotoxic treatments
+Quantitative proteomics, network biology and interactive data visualization
 </p>
 </article>
 <article class="publication-item">
 <p>
-<strong>Co-author.</strong> <a href="https://doi.org/10.1038/s42003-025-07666-z">Zbtb48 is a regulator of Mtfp1 expression in zebrafish</a>. <em>Communications Biology</em> (2025).
+<strong>Albert Fradera-Sola</strong>, Ann Thomas, Dagmara Gasior, <em>et al.</em> <a href="https://doi.org/10.1371/journal.pone.0220518">Differential gene expression and gene ontologies associated with increasing water-stress in leaf and root transcriptomes of perennial ryegrass (Lolium perenne)</a>. <em>PLOS ONE</em> (2019).
 </p>
 <p class="contribution">
-Bioinformatics analysis of proteomic and transcriptomic data
+RNA-seq, differential-expression analysis and functional enrichment
 </p>
 </article>
-<article class="publication-item">
-<p>
-<strong>First author.</strong> <a href="https://doi.org/10.1093/nar/gkad245">RNA-dependent interactome allows network-based assignment of RNA-binding protein function</a>. <em>Nucleic Acids Research</em> (2023).
+<p class="publication-note">
+<sup>*</sup> Equal contribution.
 </p>
-<p class="contribution">
-Quantitative proteomics, network analysis and interactive data resource
-</p>
-</article>
-<article class="publication-item">
-<p>
-<strong>First author.</strong> <a href="https://doi.org/10.1371/journal.pone.0220518">Differential gene expression and gene ontologies associated with increasing water-stress in leaf and root transcriptomes of perennial ryegrass (Lolium perenne)</a>. <em>PLOS ONE</em> (2019).
-</p>
-<p class="contribution">
-RNA-seq differential-expression analysis
-</p>
-</article>
 </div>
 </div>
 <div class="industry-sidebar">
@@ -32840,29 +32848,6 @@ Barcelona, Spain
 </div>
 <div class="language-item">
 <span class="language-name">German</span><span class="language-level">Elementary proficiency</span>
-</div>
-</div>
-</div>
-<div id="collaboration" class="section level2">
-<h2>Collaboration</h2>
-<div class="collaboration-list">
-<div class="collaboration-item">
-<span>Clinical interpretation</span>
-<p>
-Translate lung adenocarcinoma proteomic and clinical findings with thoracic-oncology collaborators at Thoraxklinik Heidelberg.
-</p>
-</div>
-<div class="collaboration-item">
-<span>Cross-functional analysis</span>
-<p>
-Connect clinical questions, experimental context and computational methods across interdisciplinary teams.
-</p>
-</div>
-<div class="collaboration-item">
-<span>Scientific communication</span>
-<p>
-Present analytical findings through reports, visualizations and interactive tools tailored to clinical and experimental audiences.
-</p>
 </div>
 </div>
 </div>
